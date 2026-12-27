@@ -95,7 +95,13 @@ try {
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode(array('success' => false, 'error' => 'Internal server error'));
-    error_log('KSF FA API error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    if (function_exists('hook_invoke_all')) {
+        hook_invoke_all('ksf_log', [
+            'module' => 'ksf_FA_API',
+            'level' => 'error',
+            'message' => 'KSF FA API error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine(),
+        ]);
+    }
 }
 exit;
 

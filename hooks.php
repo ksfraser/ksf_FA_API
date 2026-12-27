@@ -143,10 +143,16 @@ class hooks_ksf_FA_API extends hooks {
         }
         $output = array();
         $return_code = 0;
-        exec('composer install --no-interaction --prefer-dist 2>&1', $output, $return_code);
+        exec('composer install --no-dev --no-interaction --prefer-dist 2>&1', $output, $return_code);
         chdir($prev_dir);
         if ($return_code !== 0) {
-            error_log('ksf_FA_API: composer install failed: ' . implode("\n", $output));
+            if (function_exists('hook_invoke_all')) {
+                hook_invoke_all('ksf_log', [
+                    'module' => $this->module_name,
+                    'level' => 'error',
+                    'message' => 'ksf_FA_API: composer install failed: ' . implode("\n", $output),
+                ]);
+            }
         }
     }
 }
