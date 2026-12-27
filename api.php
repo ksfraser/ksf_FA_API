@@ -96,11 +96,12 @@ try {
     http_response_code(500);
     echo json_encode(array('success' => false, 'error' => 'Internal server error'));
     if (function_exists('hook_invoke_all')) {
-        hook_invoke_all('ksf_log', [
+        $payload = [
             'module' => 'ksf_FA_API',
             'level' => 'error',
             'message' => 'KSF FA API error: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine(),
-        ]);
+        ];
+        hook_invoke_all('ksf_log', $payload);
     }
 }
 exit;
